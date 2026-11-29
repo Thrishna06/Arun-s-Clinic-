@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Dr. Arun's Child Health Clinic - Pediatric Medicine & Clinical Billing">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Dr. Arun's Child Health Clinic">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Dr. Arun's Child Health Clinic</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body {
+      margin: 0;
+      background-color: #071426;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .loading-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #E0F2FE;
+    }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 3.5px solid rgba(0, 229, 255, 0.15);
+      border-top-color: #00E5FF;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading" class="loading-container">
+    <div style="width: 80px; height: 80px; background: radial-gradient(circle at 35% 35%, #003859, #08182B 70%, #020B14); border-radius: 22px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 32px rgba(0, 229, 255, 0.3), 0 0 20px rgba(13, 71, 161, 0.4); margin-bottom: 24px; border: 1.5px solid rgba(0, 240, 255, 0.4);">
+      <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="26" stroke="#00E5FF" stroke-width="1.8" stroke-dasharray="8 4" opacity="0.6"/>
+        <line x1="32" y1="14" x2="32" y2="50" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="32" cy="13" r="3.5" fill="#FFD54F"/>
+        <!-- Caduceus Wings -->
+        <path d="M30 22 C22 17 14 20 17 28 C22 30 28 28 30 31 Z" fill="#E1F5FE"/>
+        <path d="M34 22 C42 17 50 20 47 28 C42 30 36 28 34 31 Z" fill="#E1F5FE"/>
+        <!-- Cross -->
+        <rect x="29.5" y="38" width="5" height="15" rx="1.5" fill="#FF5252"/>
+        <rect x="24.5" y="43" width="15" height="5" rx="1.5" fill="#FF5252"/>
+      </svg>
+    </div>
+    <div class="spinner"></div>
+    <h2 style="margin: 20px 0 6px 0; font-weight: 800; color: #FFFFFF; letter-spacing: 0.8px;">Dr. Arun's Child Health Clinic</h2>
+    <p style="margin: 0; font-size: 13px; font-weight: 600; color: #00E5FF; letter-spacing: 0.4px;">Pediatric Dispensary & Billing Counter</p>
+    <p style="margin: 8px 0 0 0; font-size: 11px; color: #94A3B8;">Permanent Storage & Local Database Ready</p>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function() {
+      var loader = document.getElementById('loading');
+      if (loader) {
+        loader.style.opacity = '0';
+        loader.style.transition = 'opacity 0.4s ease';
+        setTimeout(function() { loader.remove(); }, 400);
+      }
+    });
+
+    // Native Browser Printing function for neat A4 / Thermal Clinical Invoices
+    window.printClinicalReceipt = function(receiptHtml) {
+      var printWin = window.open('', '_blank', 'width=800,height=900');
+      if (!printWin) {
+        window.print();
+        return;
+      }
+      printWin.document.open();
+      printWin.document.write(receiptHtml);
+      printWin.document.close();
+      printWin.focus();
+      setTimeout(function() {
+        printWin.print();
+        printWin.close();
+      }, 350);
+    };
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
